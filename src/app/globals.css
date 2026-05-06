@@ -1,0 +1,44 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand: #1a6b3c;
+  --color-brand-dark: #14532d;
+  --color-brand-light: #dcfce7;
+  --color-accent: #f97316;
+  --color-charcoal: #374151;
+  --color-charcoal-dark: #1f2937;
+  --color-background: #ffffff;
+  --color-foreground: #171717;
+  --color-surface: #f9fafb;
+}
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #ffffff; /* Keeping bright/clean professional look even on dark mode preference unless strictly requested */
+    --foreground: #171717;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+  @apply antialiased min-h-screen flex flex-col bg-gray-50 text-gray-800;
+}
+
+main {
+  @apply flex-grow;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
